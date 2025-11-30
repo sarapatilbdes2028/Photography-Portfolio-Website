@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sara Patil – Photography Portfolio</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    />
+
+    <style>
+      :root {
+        --bg-main: #050608;
+        --bg-alt: #0c0f13;
+        --text-main: #f7f7fb;
+        --text-muted: #c1c1d0;
+        --accent: #e36a45;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: var(--bg-main);
+        color: var(--text-main);
+        font-family: "Space Grotesk", system-ui, -apple-system,
+          BlinkMacSystemFont, "Segoe UI", sans-serif;
+        padding-top: 76px;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .text-muted {
+        color: var(--text-muted) !important;
+      }
+
+      /* NAVBAR */
+
+      .navbar {
+        background: rgba(5, 6, 8, 0.96);
+        backdrop-filter: blur(18px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+        padding-block: 0.8rem;
+      }
+
+      .navbar-brand {
+        font-size: 0.9rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        font-weight: 600;
+        color: #e4e4f4;
+      }
+
+      .navbar .nav-link {
+        font-size: 0.7rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--text-muted) !important;
+      }
+
+      .navbar .nav-link:hover,
+      .navbar .nav-link.active {
+        color: var(--text-main) !important;
+      }
+
+      .avatar-btn {
+        border: none;
+        padding: 0;
+        background: transparent;
+        margin-left: 1rem;
+      }
+
+      .avatar-btn img {
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        object-fit: cover;
+        border: 1px solid rgba(255, 255, 255, 0.6);
+      }
+
+      /* HERO */
+
+      .hero {
+        min-height: calc(100vh - 76px);
+        display: flex;
+        align-items: center;
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+        background: radial-gradient(circle at top left, #282a35 0, #050608 55%);
+      }
+
+      .hero-kicker {
+        letter-spacing: 0.28em;
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      .hero-title {
+        font-family: "Playfair Display", "Times New Roman", serif;
+        font-size: clamp(2.6rem, 4vw, 3.6rem);
+        line-height: 1.02;
+        text-transform: uppercase;
+      }
+
+      .hero-subtitle {
+        max-width: 26rem;
+        font-size: 0.96rem;
+        color: #e4e4f4;
+      }
+
+      .hero-meta {
+        font-size: 0.72rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      .hero-cta,
+      .hero-cta-outline {
+        border-radius: 999px;
+        padding-inline: 1.9rem;
+        font-size: 0.78rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .hero-cta {
+        background-color: var(--text-main);
+        color: #050608;
+        border: 1px solid var(--text-main);
+      }
+
+      .hero-cta:hover {
+        background-color: var(--accent);
+        border-color: var(--accent);
+        color: #050608;
+      }
+
+      .hero-cta-outline {
+        border-color: rgba(249, 249, 251, 0.7);
+        color: var(--text-main);
+        background: transparent;
+      }
+
+      .hero-cta-outline:hover {
+        background-color: rgba(249, 249, 251, 0.08);
+      }
+
+      .hero-collage {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 0.75rem;
+        max-width: 520px;
+        margin-left: auto;
+      }
+
+      .hero-photo {
+        position: relative;
+        overflow: hidden;
+        border-radius: 18px;
+        background-color: #15161f;
+        box-shadow: 0 26px 70px rgba(0, 0, 0, 0.9);
+      }
+
+      .hero-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.45s ease;
+      }
+
+      .hero-photo.large {
+        grid-row: 1 / span 2;
+        grid-column: 1 / span 1;
+      }
+
+      .hero-photo:hover img {
+        transform: scale(1.06);
+      }
+
+      .submission-links small {
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        font-size: 0.65rem;
+        color: var(--text-muted);
+      }
+
+      .submission-links a {
+        display: flex;
+        align-items: center;
+        font-size: 0.74rem;
+        padding-block: 0.35rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+        color: var(--text-main);
+      }
+
+      .submission-links a i {
+        width: 1.2rem;
+        margin-right: 0.4rem;
+      }
+
+      .submission-links a span {
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .submission-links a:hover {
+        color: var(--accent);
+      }
+
+      .section-label {
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        font-size: 0.7rem;
+        color: var(--text-muted);
+      }
+
+      .section-title {
+        font-family: "Playfair Display", "Times New Roman", serif;
+        font-size: 1.4rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      section {
+        padding-top: 3.5rem;
+        padding-bottom: 3.5rem;
+      }
+
+      /* THEMES */
+
+      #themes {
+        background: var(--bg-main);
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .theme-card {
+        background: #05060a;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        transition: transform 0.3s ease, box-shadow 0.3s ease,
+          border-color 0.3s ease;
+      }
+
+      .theme-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 26px 80px rgba(0, 0, 0, 1);
+        border-color: rgba(255, 255, 255, 0.32);
+      }
+
+      .theme-card img {
+        height: 220px;
+        width: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+      }
+
+      .theme-card:hover img {
+        transform: scale(1.05);
+      }
+
+      .theme-body {
+        padding: 1rem 1.25rem 1.2rem;
+      }
+
+      .theme-name {
+        font-size: 0.8rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        margin-bottom: 0.2rem;
+      }
+
+      .theme-text {
+        font-size: 0.86rem;
+        color: #e3e3f0;
+      }
+
+      .theme-meta {
+        font-size: 0.74rem;
+        color: var(--text-muted);
+      }
+
+      /* PROJECTS */
+
+      #projects {
+        background: #06070d;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .project-card {
+        background: #07080f;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        transition: transform 0.3s ease, box-shadow 0.3s ease,
+          border-color 0.3s ease;
+        height: 100%;
+      }
+
+      .project-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 26px 80px rgba(0, 0, 0, 1);
+        border-color: rgba(255, 255, 255, 0.3);
+      }
+
+      .project-card img {
+        height: 210px;
+        width: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+      }
+
+      .project-card:hover img {
+        transform: scale(1.05);
+      }
+
+      .project-label {
+        font-size: 0.72rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      .project-card .card-text {
+        font-size: 0.86rem;
+        color: #f4f4ff;
+      }
+
+      .project-meta {
+        font-size: 0.76rem;
+        color: var(--text-muted);
+      }
+
+      /* PROCESS */
+
+      #process {
+        background: var(--bg-main);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      #process .process-pill {
+        background-color: #070810;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        padding: 1.1rem 1.2rem;
+        height: 100%;
+      }
+
+      #process .process-num {
+        font-size: 0.74rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      #process .process-title {
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 0.4rem;
+      }
+
+      #process .process-text {
+        font-size: 0.86rem;
+        color: #f1f1ff;
+      }
+
+      details.process-more {
+        margin-top: 0.4rem;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        cursor: pointer;
+      }
+
+      details.process-more[open] summary::after {
+        content: " – less";
+      }
+
+      details.process-more summary::after {
+        content: " – more";
+      }
+
+      details.process-more summary {
+        list-style: none;
+      }
+
+      details.process-more summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .case-card {
+        background-color: #070810;
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        padding: 1.5rem 1.6rem;
+        font-size: 0.9rem;
+        color: #f1f1ff;
+      }
+
+      .case-card ol {
+        padding-left: 1.25rem;
+        margin-bottom: 0;
+      }
+
+      .case-card ol li strong {
+        color: var(--accent);
+      }
+
+      .process-image {
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 26px 80px rgba(0, 0, 0, 1);
+      }
+
+      .process-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* CONTACT / SHORT ABOUT */
+
+      #contact {
+        background: var(--bg-alt);
+      }
+
+      #contact p {
+        font-size: 0.92rem;
+      }
+
+      .contact-list a {
+        color: var(--text-main);
+      }
+
+      .contact-list a:hover {
+        color: var(--accent);
+      }
+
+      .about-meta {
+        font-size: 0.76rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      footer {
+        padding-block: 1.6rem;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        background: #050608;
+      }
+
+      footer a:hover {
+        color: var(--accent);
+      }
+
+      @media (max-width: 991.98px) {
+        .hero {
+          padding-top: 2.5rem;
+        }
+        .hero-collage {
+          margin-top: 2rem;
+        }
+      }
+
+      @media (max-width: 575.98px) {
+        body {
+          padding-top: 68px;
+        }
+        .hero {
+          padding-top: 2rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="#home"> SARA PATIL / PHOTOGRAPHY </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarContent"
+          aria-controls="navbarContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link" href="#themes">Themes</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#projects">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#process">Process</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+            <li class="nav-item ms-lg-2">
+              <button
+                class="avatar-btn"
+                onclick="window.location.href='about.html'"
+              >
+                <img src="images/sara-avatar.jpg" alt="Sara portrait small" />
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-6">
+            <p class="hero-kicker mb-2">PHOTOGRAPHY • EVERYDAY NARRATIVES</p>
+            <h1 class="hero-title mb-3">
+              I’m Sara, a communication design student using photography to
+              study textures, architecture, nature and daily life.
+            </h1>
+            <p class="hero-subtitle mb-3">
+              I treat photography like visual note-taking: peeling walls,
+              crowded markets, quiet plants and small rituals. This portfolio
+              collects photographs shot over the last year in and around Mumbai
+              and travel cities.
+            </p>
+            <p class="hero-meta mb-4">
+              MUMBAI, INDIA • ONGOING SERIES: TEXTURES / ARCHITECTURE / NATURE /
+              DAILY LIFE
+            </p>
+
+            <div class="d-flex flex-wrap gap-3 mb-4">
+              <a href="#themes" class="btn hero-cta">VIEW THEMES</a>
+              <a href="#projects" class="btn hero-cta-outline"
+                >LAST YEAR’S PROJECTS</a
+              >
+            </div>
+
+            <div class="submission-links">
+              <small class="d-block mb-1">SUBMISSION LINKS</small>
+              <!-- Replace # with your actual links later -->
+              <a href="#" target="_blank">
+                <i class="bi bi-figma"></i><span>FIGMA FILE</span>
+              </a>
+              <a href="#" target="_blank">
+                <i class="bi bi-phone"></i><span>FIGMA PROTOTYPE</span>
+              </a>
+              <a href="#" target="_blank">
+                <i class="bi bi-play-circle"></i><span>PROCESS VIDEO</span>
+              </a>
+              <a href="#" target="_blank">
+                <i class="bi bi-github"></i><span>GITHUB PAGES</span>
+              </a>
+              <a href="#" target="_blank">
+                <i class="bi bi-folder2-open"></i><span>PROJECT ZIP</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="hero-collage">
+              <div class="hero-photo large">
+                <img src="images/hero-field.jpg" alt="Field landscape" />
+              </div>
+              <div class="hero-photo">
+                <img
+                  src="images/hero-architecture.jpg"
+                  alt="Architectural detail"
+                />
+              </div>
+              <div class="hero-photo">
+                <img
+                  src="images/hero-flowers.jpg"
+                  alt="Pink flowers close-up"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEMES -->
+    <section id="themes">
+      <div class="container">
+        <div class="row align-items-end mb-3">
+          <div class="col-md-8">
+            <p class="section-label mb-1">Photo Themes</p>
+            <h2 class="section-title mb-2">Ongoing Series</h2>
+            <p class="mb-0 text-muted">
+              Four long-term series I return to across the year. Click a theme
+              to see more images and short stories behind each photograph.
+            </p>
+          </div>
+          <div class="col-md-4 text-md-end mt-3 mt-md-0">
+            <span class="hero-meta">04 SERIES • 2024–2025</span>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Textures -->
+          <div class="col-md-3 col-sm-6">
+            <a href="series-textures.html">
+              <article class="theme-card">
+                <img src="images/textures-1.jpg" alt="Textures cover" />
+                <div class="theme-body">
+                  <p class="theme-name">Textures</p>
+                  <p class="theme-text mb-1">
+                    Studies of walls, tiles, rust and water – decay that feels
+                    strangely gentle.
+                  </p>
+                  <p class="theme-meta mb-0">
+                    Surfaces • Close-ups • Imperfections
+                  </p>
+                </div>
+              </article>
+            </a>
+          </div>
+
+          <!-- Architecture -->
+          <div class="col-md-3 col-sm-6">
+            <a href="series-architecture.html">
+              <article class="theme-card">
+                <img src="images/architecture-1.jpg" alt="Architecture cover" />
+                <div class="theme-body">
+                  <p class="theme-name">Architecture</p>
+                  <p class="theme-text mb-1">
+                    Balconies, staircases, wires and facades – how people stack
+                    their lives.
+                  </p>
+                  <p class="theme-meta mb-0">
+                    Lines • Repetition • City structures
+                  </p>
+                </div>
+              </article>
+            </a>
+          </div>
+
+          <!-- Nature -->
+          <div class="col-md-3 col-sm-6">
+            <a href="series-nature.html">
+              <article class="theme-card">
+                <img src="images/nature-1.jpg" alt="Nature cover" />
+                <div class="theme-body">
+                  <p class="theme-name">Nature</p>
+                  <p class="theme-text mb-1">
+                    Trees and plants interrupting concrete – reflections, sky
+                    colours, roots.
+                  </p>
+                  <p class="theme-meta mb-0">Light • Plants • Sky</p>
+                </div>
+              </article>
+            </a>
+          </div>
+
+          <!-- Daily Life -->
+          <div class="col-md-3 col-sm-6">
+            <a href="series-dailylife.html">
+              <article class="theme-card">
+                <img src="images/dailylife-1.jpg" alt="Daily life cover" />
+                <div class="theme-body">
+                  <p class="theme-name">Daily Life</p>
+                  <p class="theme-text mb-1">
+                    Markets, commutes and small gestures that build everyday
+                    routines.
+                  </p>
+                  <p class="theme-meta mb-0">
+                    People • Routines • Street scenes
+                  </p>
+                </div>
+              </article>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS – LAST YEAR -->
+    <section id="projects">
+      <div class="container">
+        <div class="row align-items-end mb-3">
+          <div class="col-md-8">
+            <p class="section-label mb-1">Photo Projects – Last Year</p>
+            <h2 class="section-title mb-2">Academic & Personal Work</h2>
+            <p class="mb-0 text-muted">
+              Selected projects from the last academic year where photography
+              feeds into zines, research and visual storytelling. These sit
+              alongside – but separate from – the four ongoing themes.
+            </p>
+          </div>
+          <div class="col-md-4 text-md-end mt-3 mt-md-0">
+            <span class="hero-meta">03 FEATURED PROJECTS</span>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Project 1 – Markets & Commutes -->
+          <div class="col-md-4">
+            <a
+              href="project-markets.html"
+              class="text-decoration-none text-reset"
+            >
+              <div class="project-card">
+                <img
+                  src="images/project-markets.jpg"
+                  alt="Markets and commutes project"
+                />
+                <div class="card-body">
+                  <p class="project-label mb-1">STREET • DAILY LIFE</p>
+                  <h3 class="h6 mb-2">Markets & Commutes</h3>
+                  <p class="card-text mb-1">
+                    Street photographs from markets, trains and bus stops –
+                    observing gestures, colour and small rituals without staging
+                    or directing people.
+                  </p>
+                  <p class="project-meta mb-1">
+                    <strong>My role:</strong> Street photography & editing.
+                  </p>
+                  <p class="project-meta mb-0">
+                    <strong>Outcome:</strong> Photo essays and reference images
+                    for storytelling projects.
+                  </p>
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <!-- Project 2 – Travel Picture Zine -->
+          <div class="col-md-4">
+            <a href="project-zine.html" class="text-decoration-none text-reset">
+              <div class="project-card">
+                <img
+                  src="images/project-zine.jpg"
+                  alt="Travel picture zine project"
+                />
+                <div class="card-body">
+                  <p class="project-label mb-1">PROJECT • ZINE</p>
+                  <h3 class="h6 mb-2">Travel Picture Zine</h3>
+                  <p class="card-text mb-1">
+                    Combining photographs from Goa and Pondicherry with minimal
+                    text to create a zine that feels like remembered summers
+                    rather than a travel guide.
+                  </p>
+                  <p class="project-meta mb-1">
+                    <strong>My role:</strong> Photography, sequencing, layout.
+                  </p>
+                  <p class="project-meta mb-0">
+                    <strong>Outcome:</strong> Printed/virtual zine plus
+                    documentation in Figma.
+                  </p>
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <!-- Project 3 – Visual Notes for Research -->
+          <div class="col-md-4">
+            <a
+              href="project-research.html"
+              class="text-decoration-none text-reset"
+            >
+              <div class="project-card">
+                <img
+                  src="images/project-research.jpg"
+                  alt="Visual notes research project"
+                />
+                <div class="card-body">
+                  <p class="project-label mb-1">SUPPORT • RESEARCH</p>
+                  <h3 class="h6 mb-2">Visual Notes for Research</h3>
+                  <p class="card-text mb-1">
+                    Photographs used as visual references in my research on
+                    short-form content and Bollywood pacing – capturing screens,
+                    audiences and cinema spaces.
+                  </p>
+                  <p class="project-meta mb-1">
+                    <strong>My role:</strong> Documentation & visual analysis.
+                  </p>
+                  <p class="project-meta mb-0">
+                    <strong>Outcome:</strong> Integrated into presentation decks
+                    and written work.
+                  </p>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS & RESEARCH -->
+    <section id="process">
+      <div class="container">
+        <div class="row mb-4">
+          <div class="col-md-7">
+            <p class="section-label mb-1">Process & Research</p>
+            <h2 class="section-title mb-2">How I build a photo series</h2>
+            <p class="mb-0 text-muted">
+              This section shows how depth & breadth of research, design
+              exploration and iteration, outcome assessment and independent
+              exploration appear in my photography work.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+          <div class="col-md-3">
+            <div class="process-pill">
+              <p class="process-num mb-1">01 • Research</p>
+              <p class="process-title">Depth & breadth</p>
+              <p class="process-text mb-1">
+                I study photographers with similar subjects and spend time in
+                spaces without shooting.
+              </p>
+              <details class="process-more">
+                <summary>Read</summary>
+                <p class="mt-1">
+                  • Observe locations quietly to understand rhythm and
+                  movement.<br />
+                  • Note recurring motifs: textures, plants, windows, light
+                  directions.<br />
+                  • Collect references in Notion for later use in design
+                  projects.
+                </p>
+              </details>
+            </div>
+          </div>
+
+          <div class="col-md-3">
+            <div class="process-pill">
+              <p class="process-num mb-1">02 • Exploration</p>
+              <p class="process-title">Iterations</p>
+              <p class="process-text mb-1">
+                I shoot the same subject from multiple angles, distances and at
+                different times of day.
+              </p>
+              <details class="process-more">
+                <summary>Read</summary>
+                <p class="mt-1">
+                  • Test wide vs tight crops.<br />
+                  • Try both colour and black & white edits.<br />
+                  • Group images to see which ones talk to each other.
+                </p>
+              </details>
+            </div>
+          </div>
+
+          <div class="col-md-3">
+            <div class="process-pill">
+              <p class="process-num mb-1">03 • Outcome</p>
+              <p class="process-title">Assessment</p>
+              <p class="process-text mb-1">
+                I check if the sequence communicates the feeling behind the
+                theme and works in layout.
+              </p>
+              <details class="process-more">
+                <summary>Read</summary>
+                <p class="mt-1">
+                  • Ask if each image is earning its place in the series.<br />
+                  • Test series inside zine/poster layouts in Figma.<br />
+                  • Adjust colour grading for overall cohesion.
+                </p>
+              </details>
+            </div>
+          </div>
+
+          <div class="col-md-3">
+            <div class="process-pill">
+              <p class="process-num mb-1">04 • Independent</p>
+              <p class="process-title">Exploration</p>
+              <p class="process-text mb-1">
+                Outside assignments I keep shooting on walks, commutes and short
+                trips.
+              </p>
+              <details class="process-more">
+                <summary>Read</summary>
+                <p class="mt-1">
+                  • Make mini-series like “rain weeks” or “late-night light”.<br />
+                  • Archive photos with tags for future projects.<br />
+                  • Use images as prompts for writing and illustration.
+                </p>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-7">
+            <div class="case-card">
+              <p class="section-label mb-2">
+                Mini case study – “Soft Decay” texture series
+              </p>
+              <ol>
+                <li class="mb-1">
+                  <strong>Observation:</strong> Noticed repeating textures in my
+                  neighbourhood – walls, tiles, rust, closed shutters.
+                </li>
+                <li class="mb-1">
+                  <strong>Research:</strong> Looked at photographers working
+                  with surfaces and colour fields.
+                </li>
+                <li class="mb-1">
+                  <strong>Exploration:</strong> Multiple visits, shot at
+                  different times of the day to see how light changed.
+                </li>
+                <li class="mb-1">
+                  <strong>Edit:</strong> Selected images based on colour harmony
+                  and contrast in surfaces.
+                </li>
+                <li class="mb-0">
+                  <strong>Outcome:</strong> Final sequence used in zine mockups
+                  and as background textures for branding projects.
+                </li>
+              </ol>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="process-image">
+              <img
+                src="images/process-board.jpg"
+                alt="Process board or contact sheet"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT + SHORT ABOUT -->
+    <section id="contact">
+      <div class="container">
+        <div class="row g-5 align-items-start">
+          <div class="col-lg-6">
+            <p class="section-label mb-1">Contact</p>
+            <h2 class="section-title mb-3">Let’s work together</h2>
+            <p class="mb-3 text-muted">
+              For collaborations, assignments or internships, or if you’d like
+              to use these images in design projects, feel free to reach out:
+            </p>
+            <ul class="list-unstyled contact-list mb-4">
+              <li class="mb-2">
+                <i class="bi bi-envelope me-2"></i>
+                <a href="mailto:isaratpatil05@gmail.com"
+                  >isarapatil05@gmail.com</a
+                >
+              </li>
+              <li class="mb-2">
+                <i class="bi bi-instagram me-2"></i>
+                <a href="https://instagram.com/sarachapasara" target="_blank"
+                  >@sarachapasara</a
+                >
+              </li>
+              <li class="mb-2">
+                <i class="bi bi-behance me-2"></i>
+                <a href="https://www.behance.net/sarapatil6" target="_blank"
+                  >Behance / sarapatil6</a
+                >
+              </li>
+            </ul>
+            <p class="about-meta mb-0">
+              AVAILABLE FOR: DOCUMENTATION • VISUAL RESEARCH • BRAND & EDITORIAL
+              IMAGERY
+            </p>
+          </div>
+
+          <div class="col-lg-5 offset-lg-1">
+            <p class="section-label mb-2">Short bio</p>
+            <p class="mb-2">
+              I’m a communication design student who treats photography like
+              note-taking. I’m drawn to surfaces, recurring windows, messy
+              wires, trees fighting for space, and the small rituals people
+              repeat every day.
+            </p>
+            <p class="mb-0">
+              For more about my design work, interests and process, click my
+              portrait in the navbar or
+              <a href="about.html">visit the About page →</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div
+        class="container d-flex flex-wrap justify-content-between align-items-center"
+      >
+        <p class="mb-1 mb-sm-0">
+          © <span id="year"></span> Sara Patil – Photography Portfolio
+        </p>
+        <p class="mb-0">Textures • Architecture • Nature • Daily Life</p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
